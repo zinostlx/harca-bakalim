@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harca Bakalım</title>
+<meta name="claude:search" content="Türkiye'nin on büyük holdinginin son beş yıllık net kârını, kâr açıklamayanların cirosunu kaynak olarak seçip sanal bir mağazada harcatan etkileşimli site. Ziyaretçi holdingleri ve yılları tek tek ya da toplu seçer, ürün ekler, kendi harcama kalemini yazar ve sonucu fiş olarak kopyalar. Spend Bill Gates' Money türünde bir ölçek oyunu; sarı afiş, kalın siyah çerçeveler, termal fiş.">
+<meta name="description" content="Holdinglerin son beş yıllık net kârını seç, bitirmeyi dene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="afis">
+  <div class="sar">
+    <p class="ust">10 HOLDİNG · SON 5 YIL · BUGÜNÜN PARASIYLA</p>
+    <h1>Harca<br><span>Bakalım.</span></h1>
+    <p class="giris">Türkiye'nin büyük holdinglerinin son beş yılda açıkladığı net kâr artık senin cebinde. Holdingleri ve yılları seç, sonra bitirmeyi dene.</p>
+    <div class="cuzdan">
+      <small>ŞU AN CEBİNDE</small>
+      <b class="sayi" id="heroButce"></b>
+    </div>
+    <div class="dugmeler">
+      <a class="dugme koyu" href="#kaynak">Parayı seç ↓</a>
+      <a class="dugme" href="#magaza">Harcamaya başla</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sar" id="kaynak">
+  <p class="no">01 · KAYNAK</p>
+  <h2>Kimin parasını harcıyorsun?</h2>
+  <p class="alt">Bir holdinge dokun, yılları açılsın. Birden fazlasını birlikte seçebilirsin.</p>
+  <div class="holdingler" id="holdingler"></div>
+  <div class="paneller" id="paneller"></div>
+</section>
+
+<section class="sar" id="olcek">
+  <p class="no">02 · ÖLÇEK</p>
+  <h2><span class="sayi vurgu" id="olcekBaslik"></span> ne kadar eder?</h2>
+  <div class="istatistik" id="istatistik"></div>
+</section>
+
+<section class="sar" id="magaza">
+  <p class="no">03 · MAĞAZA</p>
+  <h2>Sepetini doldur</h2>
+  <div class="filtreler" id="filtreler"></div>
+  <div class="urunler" id="urunler"></div>
+  <div class="kalem">
+    <h3>Kendi harcama kalemini ekle</h3>
+    <form id="kalemForm">
+      <input id="kalemAd" type="text" maxlength="60" placeholder="Kalem adı (ör. mahalleme park)" aria-label="Kalem adı">
+      <input id="kalemFiyat" type="text" inputmode="numeric" placeholder="Birim fiyat (TL)" aria-label="Birim fiyat, TL">
+      <button type="submit" class="dugme koyu">Mağazaya ekle</button>
+    </form>
+    <p id="kalemHata" role="alert"></p>
+  </div>
+</section>
+
+<section class="sar" id="fis">
+  <p class="no">04 · FİŞ</p>
+  <h2>Ne aldın?</h2>
+  <div class="fis">
+    <h3>HARCA BAKALIM</h3>
+    <p class="fisAlt" id="fisKaynak"></p>
+    <ul id="fisListe"></ul>
+    <ul class="toplam" id="fisToplam"></ul>
+    <div class="barkod" aria-hidden="true"></div>
+    <p class="tesekkur">Bizi tercih ettiğiniz için teşekkürler.</p>
+  </div>
+  <div class="fisDugme">
+    <button type="button" class="dugme koyu" id="kopyala">Fişi kopyala</button>
+    <button type="button" class="dugme" id="bosalt">Sepeti boşalt</button>
+  </div>
+</section>
+
+<section class="sar yontem" id="yontem">
+  <p class="no">YÖNTEM VE KAYNAK</p>
+  <ul>
+    <li><b>Net kâr:</b> Her holdingin konsolide ana ortaklık payı. Her yılın rakamı TÜİK tüketici fiyat endeksiyle Kasım 2026 fiyatlarına taşındı; her yılın altında şirketin açıkladığı rakam da yazıyor. Zarar yılları eksi durur ve seçilirse bütçeyi azaltır.</li>
+    <li><b>Çevirme:</b> 2022 ve 2023 için şirketlerin Aralık 2023 satın alma gücüyle, 2024 ve 2025 için Aralık 2025 satın alma gücüyle açıkladığı rakamlar esas alındı. 2021 kârları nominaldir ve 2021 yıllık ortalama endeksinden taşındı; en kaba tahmin odur. Kullanılan artışlar: Aralık 2023'ten Aralık 2024'e %44,38, Aralık 2025'e %30,89, oradan Kasım 2026'ya %28,94.</li>
+    <li><b>Ciro:</b> Net kârını kamuoyuna açıklamayan ya da net kârı doğrulanamayan holdinglerde, şirketin duyurduğu yıllık ciro kaynak olarak sunulur. Ciro kâr değildir ve açıklandığı hâliyle, bugünün parasına çevrilmeden yazılmıştır.</li>
+    <li><b>Aile serveti:</b> Aile üyelerinin kişisel serveti muamma olduğu için toplamda yer almıyor. Koç için ayrı sekmede yalnızca Forbes Türkiye'nin 1 Aralık 2026 listesinde açıklanan üç isim var; tahmindir ve büyük kısmı hisse değeridir. Kur: 1 dolar ≈ 45 TL.</li>
+    <li><b>Sıra:</b> Dünya aile şirketleri endeksindeki ciro sıralaması (Koç, Yıldız, Anadolu, Sabancı, Borusan, Zorlu, Doğuş), ardından Demirören, Albayrak ve Alarko.</li>
+    <li><b>Fiyatlar:</b> Ürün fiyatları yaklaşık ve temsilîdir. Buradaki rakamlar yasal ve kamuya açık bilgilerdir; amaç yalnızca ölçeği göstermektir.</li>
+  </ul>
+</section>
+</main>
+
+<div class="kasa" role="status" aria-live="polite">
+  <div class="cubukDis"><i id="cubuk"></i></div>
+  <div class="sar ic">
+    <div><small>KALAN BAKİYE</small><span id="kalan" class="sayi"></span></div>
+    <div class="yan"><span id="yuzde"></span><a href="#fis">Fiş (<span id="sepetSayi">0</span>)</a></div>
+  </div>
+</div>
+<div id="bildirim"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

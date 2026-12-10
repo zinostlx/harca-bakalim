@@ -1,0 +1,19 @@
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör
+.vscode/
+.idea/
+*.swp
+
+# Yerel ayarlar ve gizli dosyalar
+.env
+.env.*
+.claude/settings.local.json
+
+# Geçici dosyalar
+*.log
+*.tmp
+node_modules/
