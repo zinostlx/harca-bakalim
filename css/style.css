@@ -31,6 +31,7 @@ section{padding-top:64px;padding-bottom:8px}
 .afis .sar{position:relative}
 .ust{font:800 13px/1 var(--mono);letter-spacing:.08em;margin:0 0 22px;display:inline-block;background:var(--kagit);border:var(--cizgi);padding:8px 12px}
 h1{font-size:clamp(56px,13vw,150px);text-transform:none}
+@media (max-width:340px){h1{font-size:min(56px,16.5vw)}}
 h1 span{color:var(--kagit);-webkit-text-stroke:3px var(--murekkep);paint-order:stroke fill;text-shadow:6px 6px 0 var(--murekkep)}
 .giris{max-width:52ch;font-size:18px;margin:26px 0 0;background:var(--sari);display:inline-block}
 .cuzdan{margin:28px 0 0;background:var(--kagit);border:var(--cizgi);box-shadow:var(--golge);display:inline-flex;flex-direction:column;padding:14px 20px;transform:rotate(-1.5deg);max-width:100%}
