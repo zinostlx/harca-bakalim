@@ -85,5 +85,16 @@ const URUNLER = [
   ["Kamu yararı", "🧸", "Mahalle kreşi", "100 çocuk kapasiteli", 15000000],
   ["Kamu yararı", "🏫", "24 derslikli okul", "Bir mahallenin çocukları için", 50000000],
   ["Kamu yararı", "🏥", "300 yataklı devlet hastanesi", "Yapım ve donanım dahil", 1500000000],
-  ["Kamu yararı", "🏟️", "40 bin kişilik stadyum", "Çatılı", 6000000000]
+  ["Kamu yararı", "🏟️", "40 bin kişilik stadyum", "Çatılı", 6000000000],
+  /* Silahlar: açık kaynak tahminlerinin orta değeri, 1 $ ≈ 45 TL. Resmî fiyat yoktur. */
+  ["Kamu yararı", "🚀", "Kassam roketi", "Gazze, Kassam Tugayları · tahmin 300–800 $", 24750],
+  ["Kamu yararı", "🚀", "R-160 roketi", "Gazze, Kassam Tugayları · tahmin ≈ 2.500 $", 112500],
+  ["Kamu yararı", "🚀", "M-75 roketi", "Gazze, Kassam Tugayları · tahmin ≈ 3.000 $", 135000],
+  ["Kamu yararı", "🛸", "Şahid-136 kamikaze İHA", "İran · tahmin 20–50 bin $", 1575000],
+  ["Kamu yararı", "🚀", "Fatih-110 füzesi", "İran, kısa menzilli balistik · tahmin 200–500 bin $", 15750000],
+  ["Kamu yararı", "🚀", "İmad füzesi", "İran, orta menzilli balistik · tahmin 250 bin–1 milyon $", 28125000],
+  ["Kamu yararı", "🚀", "Şahab-3 füzesi", "İran, orta menzilli balistik · tahmin 0,5–3 milyon $", 67500000],
+  ["Kamu yararı", "🚀", "Kadr-110 füzesi", "İran, orta menzilli balistik · tahmin ≈ 5 milyon $", 225000000],
+  ["Kamu yararı", "🚀", "Siccil-2 füzesi", "İran, katı yakıtlı balistik · tahmin 5–10 milyon $", 270000000],
+  ["Kamu yararı", "🚀", "Hürremşehr-4 füzesi", "İran, orta menzilli balistik · tahmin ≈ 8 milyon $", 360000000]
 ].map((u, i) => ({ id: "u" + i, kat: u[0], simge: u[1], ad: u[2], aciklama: u[3], fiyat: u[4] }));
